@@ -1,0 +1,41 @@
+---
+import { site, education } from '../data/site';
+const links = [
+  { href: '#projects', label: 'Projeler' },
+  { href: '#certs', label: 'Sertifikalar' },
+  ...(education.length ? [{ href: '#journey', label: 'Yolculuk' }] : []),
+  { href: '#contact', label: 'İletişim' },
+];
+---
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span>{site.handle}</span><span class="at">@</span><span>sec</span></a>
+    <nav aria-label="Bölümler">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <button class="term-btn" type="button" data-open-terminal aria-label="Terminali aç" title="Terminal ( ` )">&gt;_</button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 9, 13, 0.72);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { font-family: var(--mono); font-size: 15px; color: var(--ok); font-weight: 500; }
+  .at { color: var(--faint); }
+  nav { display: flex; gap: 28px; margin-left: auto; }
+  nav a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+  nav a:hover { color: var(--fg); }
+  .term-btn {
+    font-family: var(--mono); font-size: 13px; cursor: pointer;
+    color: var(--ok); background: rgba(94, 234, 212, 0.06);
+    border: 1px solid rgba(94, 234, 212, 0.25); border-radius: 8px; padding: 6px 10px;
+    transition: background .2s;
+  }
+  .term-btn:hover { background: rgba(94, 234, 212, 0.14); }
+  @media (max-width: 720px) { nav { display: none; } .term-btn { margin-left: auto; } }
+</style>

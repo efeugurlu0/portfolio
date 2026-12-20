@@ -1,0 +1,4 @@
+# Bu sitede bir güvenlik açığı bulduysan, lütfen bana bildir. Teşekkürler!
+Contact: https://www.linkedin.com/in/efe-u%C4%9Furlu-072728324/
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: tr, en

@@ -1,0 +1,63 @@
+---
+// Her proje için renk tonuna göre üretilen soyut kapak görseli.
+interface Props { hue: number; index: number; variant?: number }
+const { hue, index, variant = index } = Astro.props;
+const c1 = `hsl(${hue} 85% 62%)`;
+const c2 = `hsl(${(hue + 40) % 360} 80% 55%)`;
+const id = `g${index}`;
+const v = variant % 3;
+---
+<div class="art">
+  <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id={`${id}a`} cx="30%" cy="70%" r="60%">
+        <stop offset="0" stop-color={c1} stop-opacity=".55" />
+        <stop offset="1" stop-color={c1} stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id={`${id}b`} x1="0" x2="1">
+        <stop offset="0" stop-color={c2} stop-opacity=".9" />
+        <stop offset="1" stop-color={c1} stop-opacity=".2" />
+      </linearGradient>
+      <pattern id={`${id}p`} width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="white" stroke-opacity=".05" />
+      </pattern>
+    </defs>
+    <rect width="800" height="400" fill={`hsl(${hue} 30% 7%)`} />
+    <rect width="800" height="400" fill={`url(#${id}p)`} />
+    <circle cx="250" cy="300" r="260" fill={`url(#${id}a)`} />
+    {v === 0 && (
+      <g>
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <rect x={420} y={70 + i * 40} width={[260, 180, 300, 120, 240, 200, 150][i]} height="18" rx="9"
+            fill={i % 3 === 1 ? 'hsl(350 85% 65%)' : c1} fill-opacity={i % 3 === 1 ? '.55' : '.35'} />
+        ))}
+      </g>
+    )}
+    {v === 1 && (
+      <g fill="none" stroke={c1} stroke-opacity=".5">
+        <circle cx="560" cy="200" r="70" />
+        <circle cx="560" cy="200" r="120" stroke-opacity=".3" />
+        <circle cx="560" cy="200" r="170" stroke-opacity=".15" />
+        <path d="M560 30 V370 M390 200 H730" stroke-dasharray="4 8" stroke-opacity=".35" />
+        <path d="M520 240 l40 -110 l40 110 z" fill={c1} fill-opacity=".25" />
+      </g>
+    )}
+    {v === 2 && (
+      <g fill="none" stroke={c1}>
+        <rect x="440" y="80" width="240" height="240" rx="24" transform="rotate(18 560 200)" stroke-opacity=".5" />
+        <path d="M380 360 L760 60" stroke={`url(#${id}b)`} stroke-width="26" stroke-linecap="round" />
+        <ellipse cx="420" cy="220" rx="330" ry="110" stroke-opacity=".25" />
+      </g>
+    )}
+  </svg>
+  <svg class="num" viewBox="0 0 150 80" aria-hidden="true">
+    <text x="0" y="72" fill={`hsl(${hue} 85% 72%)`}>{String(index + 1).padStart(2, '0')}</text>
+  </svg>
+</div>
+
+<style>
+  .art { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-bottom: 1px solid var(--line); }
+  svg { width: 100%; height: 100%; display: block; transition: transform .8s ease; }
+  svg.num { position: absolute; left: 24px; bottom: 16px; width: 110px; height: auto; transition: none; }
+  .num text { font-family: var(--display); font-weight: 700; font-size: 88px; letter-spacing: -0.04em; }
+</style>

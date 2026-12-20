@@ -1,0 +1,14 @@
+{
+  // Statik site: küçük bir Worker HTTP'yi HTTPS'e yönlendirir, gerisini dosyalar sunar.
+  "name": "portfolio",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
