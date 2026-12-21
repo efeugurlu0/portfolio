@@ -1,6 +1,6 @@
 # Kişisel Portfolyo
 
-Siber güvenlik ve bug bounty odaklı kişisel sitem. Canlı: **https://portfolio.efeugurlu-0666.workers.dev**
+Siber güvenlik ve bug bounty odaklı kişisel sitem. Canlı: **https://efeugurlu0.github.io** (GitHub Pages; Türkiye'de workers.dev engelli olduğu için birincil adres bu)
 
 Astro ile üretilen statik bir site; Cloudflare Workers (statik dosyalar) üzerinde çalışır.
 Sayfada <kbd>`</kbd> tuşuna basınca gizli bir terminal açılır (`help` yazarak başla).

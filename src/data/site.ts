@@ -48,8 +48,8 @@ export const projects: Project[] = [
     slug: 'taragay',
     name: 'Taragay · TEKNOFEST Su Altı Roket',
     summary:
-      'TEKNOFEST Su Altı Roket Yarışması için çalışan Taragay takımında yazılım tarafından sorumluyum.',
-    tags: ['TEKNOFEST', 'Gömülü Yazılım', 'Takım Çalışması'],
+      'TEKNOFEST Su Altı Roket Yarışması için çalışan Taragay takımında yazılım tarafından sorumluyum; roketin STM32 tabanlı gömülü yazılımını geliştiriyorum.',
+    tags: ['TEKNOFEST', 'STM32', 'Gömülü Yazılım', 'Takım Çalışması'],
     year: '2026',
     status: 'devam ediyor',
     hue: 205,
